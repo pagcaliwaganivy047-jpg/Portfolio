@@ -3,30 +3,25 @@ import NavFooter from '@/components/NavFooter.vue';
 import NavMain from '@/components/NavMain.vue';
 import NavUser from '@/components/NavUser.vue';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
-import { type NavItem } from '@/types';
-import { Link } from '@inertiajs/vue3';
-import { BookOpen, Folder, LayoutGrid } from 'lucide-vue-next';
+import { type NavItem, type User } from '@/types';
+import { Link, usePage } from '@inertiajs/vue3';
+import { BookOpen, FolderKanban, LayoutGrid } from 'lucide-vue-next';
+import { computed } from 'vue';
 import AppLogo from './AppLogo.vue';
 
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Dashboard',
-        href: '/dashboard',
-        icon: LayoutGrid,
-    },
-];
+
+const page = usePage<{ auth: { user: User | null } }>();
+
+// Manage Projects is only shown to the portfolio owner
+const mainNavItems = computed<NavItem[]>(() => [
+    { title: 'Dashboard', href: '/dashboard', icon: LayoutGrid },
+    ...(page.props.auth.user?.is_owner
+        ? [{ title: 'Manage Projects', href: '/manage-projects', icon: FolderKanban }]
+        : []),
+]);
 
 const footerNavItems: NavItem[] = [
-    {
-        title: 'Github Repo',
-        href: 'https://github.com/laravel/vue-starter-kit',
-        icon: Folder,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits',
-        icon: BookOpen,
-    },
+    { title: 'View Portfolio', href: '/', icon: BookOpen },
 ];
 </script>
 

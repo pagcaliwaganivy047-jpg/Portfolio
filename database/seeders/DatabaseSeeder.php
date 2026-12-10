@@ -22,7 +22,18 @@ class DatabaseSeeder extends Seeder
                 'email_verified_at' => now(),
             ]
         );
-
         $this->call(ProjectSeeder::class);
+        
+        User::updateOrCreate(
+            ['email' => 'test@example.com'],
+            [
+                'name' => 'Test Visitor',
+                'password' => bcrypt('password'),
+                'is_owner' => false,
+                'email_verified_at' => now(),
+            ]
+        );
+
+        
     }
 }
