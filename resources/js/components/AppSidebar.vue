@@ -5,7 +5,7 @@ import NavUser from '@/components/NavUser.vue';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem, type User } from '@/types';
 import { Link, usePage } from '@inertiajs/vue3';
-import { BookOpen, FolderKanban, LayoutGrid } from 'lucide-vue-next';
+import { BookOpen, FolderKanban, Inbox, LayoutGrid } from 'lucide-vue-next';
 import { computed } from 'vue';
 import AppLogo from './AppLogo.vue';
 
@@ -16,8 +16,11 @@ const page = usePage<{ auth: { user: User | null } }>();
 const mainNavItems = computed<NavItem[]>(() => [
     { title: 'Dashboard', href: '/dashboard', icon: LayoutGrid },
     ...(page.props.auth.user?.is_owner
-        ? [{ title: 'Manage Projects', href: '/manage-projects', icon: FolderKanban }]
-        : []),
+    ? [
+        { title: 'Manage Projects', href: '/manage-projects', icon: FolderKanban },
+        { title: 'Inbox', href: '/inbox', icon: Inbox },
+      ]
+    : []),
 ]);
 
 const footerNavItems: NavItem[] = [
